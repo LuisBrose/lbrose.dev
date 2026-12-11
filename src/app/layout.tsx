@@ -12,12 +12,14 @@ const inter = Inter({
   subsets: ["latin"],
 });
 
+const profileDescription = "Luis Brose works for the Universitäts- und Hansestadt Greifswald and has experience in Odoo ERP, Python, product design, and user experience.";
+
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "Person",
   "name": "Luis Brose",
   "jobTitle": "Software Developer",
-  "description": "Software Developer at Intero Technologies, an Odoo Gold Partner in Stralsund, Germany. Specializes in Odoo ERP and Python development with a focus on product design and user experience.",
+  "description": profileDescription,
   "url": "https://lbrose.dev",
   "sameAs": [
     "https://github.com/LuisBrose",
@@ -25,8 +27,9 @@ const jsonLd = {
   ],
   "worksFor": {
     "@type": "Organization",
-    "name": "Intero Technologies",
-    "alternateName": "Intero Technologies - Odoo Gold Partner"
+    "name": "Universitäts- und Hansestadt Greifswald",
+    "alternateName": "Stadt Greifswald",
+    "url": "https://www.greifswald.de/de/"
   },
   "address": {
     "@type": "PostalAddress",
@@ -37,7 +40,7 @@ const jsonLd = {
 
 export const metadata: Metadata = {
   title: "Luis Brose - Software Developer",
-  description: "Luis Brose - Software Developer at Intero Technologies in Stralsund, Germany. Specializes in Odoo ERP and Python development. Passionate about product design and creating intuitive user experiences.",
+  description: profileDescription,
   icons: {
     icon: [
       { url: "/icon/favicon-32x32.png", sizes: "32x32", type: "image/png" },
@@ -62,7 +65,6 @@ export default function RootLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
-        <script async defer src="https://platform.linkedin.com/badges/js/profile.js" />
       </head>
       <body
         className={`${inter.variable} font-sans antialiased`}

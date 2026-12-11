@@ -1,28 +1,21 @@
 "use client"
 
 import { useState, useRef, useLayoutEffect } from "react"
+import Image from "next/image"
 import { GithubIcon, LinkedinIcon, CopyIcon, AtSignIcon } from "lucide-animated"
 import { ChevronDown } from "lucide-react"
 import { toast } from "sonner"
 import { ProductCard } from "@/components/product-card"
-import { LinkedinBadgeSkeleton } from "@/components/linkedin-badge-skeleton"
-import { LinkedinBadgeFallback } from "@/components/linkedin-badge-fallback"
-import { useLinkedinBadge } from "@/hooks/use-linkedin-badge"
 import { GlowCard } from "@/components/glow-card"
+import { buttonVariants } from "@/components/ui/button"
 import { Skeleton } from "@/components/ui/skeleton"
-import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card"
+import { Card, CardHeader, CardTitle, CardContent, CardFooter } from "@/components/ui/card"
 import { ParticleLogo3d } from "@/components/particle-logo-3d"
 import { products } from "@/data/products"
 import { useThemeTransition } from "@/hooks/use-theme-transition"
 import { useGithubStatsImages } from "@/hooks/use-github-stats-images"
 
-function getEmploymentDuration(startDate: Date, endDate: Date) {
-  const diffMs = endDate.getTime() - startDate.getTime()
-  const diffDays = Math.floor(diffMs / (1000 * 60 * 60 * 24))
-  const years = Math.floor(diffDays / 365)
-  const days = diffDays % 365
-  return { years, days }
-}
+const linkedinProfileUrl = "https://www.linkedin.com/in/luisbrose/"
 
 function MoreLink({ href, onClick }: { href: string; onClick: (href: string) => (event: React.MouseEvent<HTMLAnchorElement>) => void }) {
   return (
@@ -78,7 +71,6 @@ export default function Home() {
   const { streakLoaded: githubStreakLoaded, langsLoaded: githubLangsLoaded, onStreakLoad, onLangsLoad } =
     useGithubStatsImages(themeCounter)
   const prevTheme = useRef(resolvedTheme)
-  const { isLoading: isLinkedinBadgeLoading, showFallback: showLinkedinFallback } = useLinkedinBadge()
   const email = "contact@lbrose.dev"
 
   const linkedinIconRef = useRef<React.ComponentRef<typeof LinkedinIcon>>(null)
@@ -133,7 +125,7 @@ export default function Home() {
               <div className="flex flex-col items-center gap-3">
               <div className="flex items-center gap-2">
                 <SocialButton
-                  href="https://www.linkedin.com/in/luisbrose/"
+                  href={linkedinProfileUrl}
                   label="LinkedIn"
                   icon={<LinkedinIcon ref={linkedinIconRef} />}
                   iconRef={linkedinIconRef}
@@ -185,77 +177,38 @@ export default function Home() {
           <h2 className="text-2xl font-bold mb-6">About</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
           <GlowCard className="rounded-lg">
-            <Card>
-              <CardHeader className="p-4 pb-2 pt-0">
-                <CardTitle className="text-base">About Me</CardTitle>
-              </CardHeader>
-              <div className="flex justify-center pt-0">
-                <div className="w-full bg-muted/30 rounded-lg">
-                  <div className="linkedin-badge-wrapper relative mx-auto" style={{ width: 330 }}>
-                  {isLinkedinBadgeLoading && !showLinkedinFallback && <LinkedinBadgeSkeleton />}
-                  {showLinkedinFallback && (
-                    <>
-                      <LinkedinBadgeFallback theme="light" className="linkedin-badge-light" />
-                      <LinkedinBadgeFallback theme="dark" className="linkedin-badge-dark" />
-                    </>
-                  )}
-                  <div
-                    className="badge-base LI-profile-badge linkedin-badge-light"
-                    data-locale="de_DE"
-                    data-size="large"
-                    data-theme="light"
-                    data-type="HORIZONTAL"
-                    data-vanity="luisbrose"
-                    data-version="v1"
-                    suppressHydrationWarning
-                  >
-                    <a
-                      className="badge-base__link LI-simple-link"
-                      href="https://de.linkedin.com/in/luisbrose?trk=profile-badge"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      Luis Brose
-                    </a>
-                  </div>
-                  <div
-                    className="badge-base LI-profile-badge linkedin-badge-dark"
-                    data-locale="de_DE"
-                    data-size="large"
-                    data-theme="dark"
-                    data-type="HORIZONTAL"
-                    data-vanity="luisbrose"
-                    data-version="v1"
-                    suppressHydrationWarning
-                  >
-                    <a
-                      className="badge-base__link LI-simple-link"
-                      href="https://de.linkedin.com/in/luisbrose?trk=profile-badge"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      Luis Brose
-                    </a>
-                  </div>
+            <Card className="gap-0 pt-0">
+              <CardHeader className="flex items-center gap-4 border-b px-5 pt-5 pb-4">
+                <Image
+                  src="/profile_pic.jpg"
+                  alt=""
+                  width={64}
+                  height={64}
+                  className="size-14 shrink-0 rounded-full object-cover ring-1 ring-border"
+                />
+                <div>
+                  <CardTitle className="text-lg font-semibold">Luis Brose</CardTitle>
+                  <p className="mt-1 text-sm text-muted-foreground">
+                    M.Sc. in Computer Science, Hochschule Stralsund
+                  </p>
                 </div>
-              </div>
-            </div>
-              <CardContent className="space-y-3">
+              </CardHeader>
+              <CardContent className="space-y-3 px-5 py-4">
                 <p className="text-sm text-muted-foreground">
-                  Developing Software @{" "}
+                  Working at{" "}
+                  <a href="https://www.greifswald.de/de/" target="_blank" rel="noopener noreferrer" className="text-foreground hover:underline">
+                    Universitäts- und Hansestadt Greifswald
+                  </a>
+                  {" "}since{" "}
+                  <time dateTime="2026-12-01" className="text-foreground font-medium">December 1, 2026</time>
+                </p>
+                <p className="text-sm text-muted-foreground">
+                  Previously at{" "}
                   <a href="https://www.intero-technologies.de/" target="_blank" rel="noopener noreferrer" className="text-foreground hover:underline">
                     Intero Technologies
                   </a>
-                  {" "}for{" "}
-                  {(() => {
-                    const start = new Date(2023, 8, 1)
-                    const { years, days } = getEmploymentDuration(start, new Date())
-                    return (
-                      <span className="text-foreground font-medium">
-                        {years} years{days > 0 ? ` ${days} days` : ""}
-                      </span>
-                    )
-                  })()}
+                  {" "}from <time dateTime="2023-09-01">September 1, 2023</time> to{" "}
+                  <time dateTime="2026-11-30">November 30, 2026</time>
                 </p>
                 <p className="text-sm text-muted-foreground">
                   Based in Stralsund, Germany
@@ -264,6 +217,17 @@ export default function Home() {
                   Interested in: Full Stack, Software Design/UX
                 </p>
               </CardContent>
+              <CardFooter className="px-5 py-3">
+                <a
+                  href={linkedinProfileUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={buttonVariants({ variant: "outline", size: "lg" })}
+                >
+                  <LinkedinIcon aria-hidden="true" />
+                  View LinkedIn Profile
+                </a>
+              </CardFooter>
             </Card>
           </GlowCard>
           
