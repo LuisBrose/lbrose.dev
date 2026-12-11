@@ -16,7 +16,7 @@ export const products: Product[] = [
   {
     title: "HugoSMP Market",
     description:
-      "Community platform for HugoSMP, Germany's largest Minecraft server. Tracks auction house and buy order data in real time, processing 50+ million market records with trends, arbitrage insights, and price alerts. Used by 6100+ registered players.",
+      "Community platform for HugoSMP, Germany's largest Minecraft server. Tracks auction house and buy order data in real time, processing 100+ million market records with trends, arbitrage insights, and price alerts. Used by 15,000+ registered users.",
     url: "https://hugosmp-market.net",
     images: [
       { src: "/thumbnails/hugomarket-1.png", srcDark: "/thumbnails/hugomarket-1-dark.png", alt: "HugoSMP Market - Homepage" },
@@ -36,7 +36,7 @@ export const products: Product[] = [
   {
     title: "Force Push Button",
     description:
-      "VS Code extension that adds force-push buttons to Source Control. Supports multi-repo workspaces and activates only when there are changes to push. 800+ installs across VS Marketplace and Open VSX.",
+      "VS Code extension that adds force-push buttons to Source Control. Supports multi-repo workspaces and activates only when there are changes to push. 1,500+ downloads across VS Marketplace and Open VSX.",
     url: "https://marketplace.visualstudio.com/items?itemName=LuisBrose.force-push-button",
     urlLabel: "VS Marketplace",
     secondaryUrl: "https://open-vsx.org/extension/luisbrose/force-push-button",
