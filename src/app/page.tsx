@@ -176,8 +176,8 @@ export default function Home() {
         <div id="about" className="scroll-mt-24">
           <h2 className="text-2xl font-bold mb-6">About</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
-          <GlowCard className="rounded-lg">
-            <Card className="gap-0 pt-0">
+          <GlowCard className="rounded-lg md:self-stretch!">
+            <Card className="gap-0 pt-0 md:h-full">
               <CardHeader className="flex items-center gap-4 border-b px-5 pt-5 pb-4">
                 <Image
                   src="/profile_pic.jpg"
@@ -217,7 +217,7 @@ export default function Home() {
                   Interested in: Full Stack, Software Design/UX
                 </p>
               </CardContent>
-              <CardFooter className="px-5 py-3">
+              <CardFooter className="mt-auto px-5 py-3">
                 <a
                   href={linkedinProfileUrl}
                   target="_blank"
@@ -231,9 +231,9 @@ export default function Home() {
             </Card>
           </GlowCard>
           
-          <GlowCard className="rounded-lg">
-            <a href="https://github.com/LuisBrose" target="_blank" rel="noopener noreferrer" className="block">
-              <Card className="p-0 gap-0">
+          <GlowCard className="rounded-lg md:self-stretch!">
+            <a href="https://github.com/LuisBrose" target="_blank" rel="noopener noreferrer" className="block md:h-full">
+              <Card className="p-0 gap-0 md:h-full">
                 <CardHeader className="p-4 pb-2">
                   <CardTitle className="text-base">GitHub Stats <span className="text-muted-foreground">personal projects</span></CardTitle>
                 </CardHeader>
