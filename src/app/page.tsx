@@ -189,7 +189,8 @@ export default function Home() {
                 <div>
                   <CardTitle className="text-lg font-semibold">Luis Brose</CardTitle>
                   <p className="mt-1 text-sm text-muted-foreground">
-                    M.Sc. in Computer Science, Hochschule Stralsund
+                    M.Sc. in Computer Science<br />
+                    Stralsund University of Applied Sciences
                   </p>
                 </div>
               </CardHeader>
