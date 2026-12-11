@@ -3,7 +3,7 @@
 import { useState, useRef, useLayoutEffect } from "react"
 import Image from "next/image"
 import { GithubIcon, LinkedinIcon, CopyIcon, AtSignIcon } from "lucide-animated"
-import { ChevronDown } from "lucide-react"
+import { BriefcaseBusiness, ChevronDown, CodeXml, History, MapPin } from "lucide-react"
 import { toast } from "sonner"
 import { ProductCard } from "@/components/product-card"
 import { GlowCard } from "@/components/glow-card"
@@ -193,31 +193,44 @@ export default function Home() {
                   </p>
                 </div>
               </CardHeader>
-              <CardContent className="space-y-3 px-5 py-4">
-                <p className="text-sm text-muted-foreground">
-                  Working at{" "}
-                  <a href="https://www.greifswald.de/de/" target="_blank" rel="noopener noreferrer" className="text-foreground hover:underline">
-                    Universitäts- und Hansestadt Greifswald
-                  </a>
-                  {" "}since{" "}
-                  <time dateTime="2026-12-01" className="text-foreground font-medium">December 1, 2026</time>
-                </p>
-                <p className="text-sm text-muted-foreground">
-                  Previously at{" "}
-                  <a href="https://www.intero-technologies.de/" target="_blank" rel="noopener noreferrer" className="text-foreground hover:underline">
-                    Intero Technologies
-                  </a>
-                  {" "}from <time dateTime="2023-09-01">September 1, 2023</time> to{" "}
-                  <time dateTime="2026-11-30">November 30, 2026</time>
-                </p>
-                <p className="text-sm text-muted-foreground">
-                  Based in Stralsund, Germany
-                </p>
-                <p className="text-sm text-muted-foreground">
-                  Interested in: Full Stack, Software Design/UX
-                </p>
+              <CardContent className="flex flex-1 flex-col justify-evenly gap-4 px-5 py-5 text-muted-foreground">
+                <div className="flex items-start gap-3">
+                  <BriefcaseBusiness aria-hidden="true" className="mt-1 size-4 shrink-0" />
+                  <div className="space-y-1">
+                    <p>
+                      Working at{" "}
+                      <a href="https://www.greifswald.de/de/" target="_blank" rel="noopener noreferrer" className="font-medium text-foreground hover:underline">
+                        Universitäts- und Hansestadt Greifswald
+                      </a>
+                    </p>
+                    <p className="text-xs">Since <time dateTime="2026-12-01">December 1, 2026</time></p>
+                  </div>
+                </div>
+                <div className="flex items-start gap-3">
+                  <History aria-hidden="true" className="mt-1 size-4 shrink-0" />
+                  <div className="space-y-1">
+                    <p>
+                      Previously at{" "}
+                      <a href="https://www.intero-technologies.de/" target="_blank" rel="noopener noreferrer" className="font-medium text-foreground hover:underline">
+                        Intero Technologies
+                      </a>
+                    </p>
+                    <p className="text-xs">
+                      <time dateTime="2023-09-01">September 1, 2023</time> –{" "}
+                      <time dateTime="2026-11-30">November 30, 2026</time>
+                    </p>
+                  </div>
+                </div>
+                <div className="flex items-start gap-3">
+                  <MapPin aria-hidden="true" className="mt-1 size-4 shrink-0" />
+                  <p>Based in Stralsund, Germany</p>
+                </div>
+                <div className="flex items-start gap-3">
+                  <CodeXml aria-hidden="true" className="mt-1 size-4 shrink-0" />
+                  <p>Interested in full-stack development, software design, and UX</p>
+                </div>
               </CardContent>
-              <CardFooter className="mt-auto px-5 py-3">
+              <CardFooter className="px-5 py-3">
                 <a
                   href={linkedinProfileUrl}
                   target="_blank"
@@ -237,7 +250,7 @@ export default function Home() {
                 <CardHeader className="p-4 pb-2">
                   <CardTitle className="text-base">GitHub Stats <span className="text-muted-foreground">personal projects</span></CardTitle>
                 </CardHeader>
-                <div className="github-card">
+                <div className="github-card flex flex-1 flex-col justify-evenly">
                     {githubStreakFailed ? (
                       <div className="flex items-center gap-3 px-4 py-3">
                         <div className="flex h-10 w-10 items-center justify-center rounded-full bg-muted">
@@ -249,7 +262,7 @@ export default function Home() {
                         </div>
                       </div>
                     ) : (
-                      <div className="relative w-full overflow-hidden" style={{ aspectRatio: "464/183" }}>
+                      <div className="relative w-full shrink-0 overflow-hidden" style={{ aspectRatio: "464/183" }}>
                         {(!mounted || !githubStreakLoaded) && <Skeleton className="absolute inset-0 rounded-none z-0" />}
                         {mounted && (
                           <img
@@ -268,7 +281,7 @@ export default function Home() {
                         <span>Top languages</span>
                       </div>
                     ) : (
-                      <div className="relative w-full overflow-hidden" style={{ aspectRatio: "464/255" }}>
+                      <div className="relative w-full shrink-0 overflow-hidden" style={{ aspectRatio: "464/255" }}>
                         {(!mounted || !githubLangsLoaded) && <Skeleton className="absolute inset-0 rounded-none z-0" />}
                         {mounted && (
                           <img
